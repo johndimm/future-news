@@ -1,0 +1,334 @@
+/* hub.css — shared styles for the hub page and all track timeline pages */
+
+body { background: #121212; color: #e0ddd5; padding: 0; }
+
+.hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-family: 'UnifrakturCook', serif;
+  font-size: 48px;
+  color: #f4f1ec;
+  margin-bottom: 8px;
+}
+.hero .tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: #999;
+  margin-bottom: 6px;
+}
+.hero .subtitle {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 13px;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Timeline layout */
+.timeline-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+  position: relative;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #444 5%, #444 95%, transparent);
+  transform: translateX(-50%);
+}
+
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 0;
+  margin-bottom: 40px;
+  align-items: start;
+}
+
+.entry-year {
+  text-align: center;
+  position: relative;
+  padding-top: 2px;
+}
+.entry-year .dot {
+  width: 14px;
+  height: 14px;
+  background: #f4f1ec;
+  border: 3px solid #666;
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.entry-year .year-label {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+.entry-year .years-out {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 10px;
+  color: #555;
+}
+
+.entry-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.entry-card:hover {
+  border-color: #888;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.entry-card .card-date {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.entry-card .card-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f4f1ec;
+  margin-bottom: 10px;
+}
+
+.entry-card .card-stories {
+  list-style: none;
+  padding: 0;
+}
+.entry-card .card-stories li {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12.5px;
+  color: #999;
+  line-height: 1.4;
+  padding: 4px 0;
+  border-top: 1px solid #2a2a2a;
+}
+.entry-card .card-stories li .story-category {
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #777;
+  letter-spacing: 0.5px;
+}
+
+.entry-card .read-link {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #aaa;
+  margin-top: 10px;
+  display: inline-block;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.entry-card:hover .read-link { color: #f4f1ec; }
+
+.gap-marker {
+  text-align: center;
+  padding: 20px 0;
+  position: relative;
+}
+.gap-marker span {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  color: #555;
+  background: #121212;
+  padding: 0 12px;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 2px;
+}
+
+.footer-note {
+  text-align: center;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  color: #555;
+  padding: 30px 20px;
+  border-top: 1px solid #2a2a2a;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Nav bar on timeline pages */
+.nav-bar {
+  text-align: center;
+  padding: 10px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  margin-bottom: 0;
+}
+.nav-bar a {
+  color: #aaa;
+  text-decoration: none;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  padding: 4px 10px;
+  transition: color 0.2s;
+}
+.nav-bar a:hover { color: #f4f1ec; }
+
+/* ============================================
+   HUB PAGE — scenario track cards
+   ============================================ */
+.hub-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+.hub-intro p {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 14px;
+  color: #888;
+  line-height: 1.7;
+}
+
+.branch-visual {
+  text-align: center;
+  padding: 10px 0 30px;
+}
+.branch-label {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  color: #666;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.track-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+}
+
+.track-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 28px 24px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.track-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.track-card:hover {
+  border-color: #666;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  text-decoration: none;
+}
+
+.track-card .track-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  display: block;
+}
+.track-card .track-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f4f1ec;
+  margin-bottom: 4px;
+}
+.track-card .track-subtitle {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.track-card .track-desc {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 13px;
+  color: #999;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.track-card .track-teaser {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #bbb;
+  line-height: 1.4;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 12px;
+  margin-bottom: 12px;
+}
+.track-card .track-enter {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.track-card:hover .track-enter { color: #f4f1ec; }
+
+/* Full-width optimistic card */
+.track-card.full-width {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .timeline-line { left: 20px; }
+  .timeline-entry {
+    grid-template-columns: 40px 1fr;
+    gap: 0;
+  }
+  .timeline-entry .entry-spacer { display: none; }
+  .timeline-entry:nth-child(odd) .entry-card,
+  .timeline-entry:nth-child(even) .entry-card {
+    grid-column: 2;
+    text-align: left;
+  }
+  .timeline-entry:nth-child(odd) .entry-year,
+  .timeline-entry:nth-child(even) .entry-year {
+    grid-column: 1;
+  }
+  .hero h1 { font-size: 36px; }
+
+  .track-grid {
+    grid-template-columns: 1fr;
+  }
+}
