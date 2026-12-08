@@ -232,6 +232,48 @@ h4.small-headline {
 .nav-bar a:hover { background: #eee; }
 .nav-bar a.current { background: #121212; color: #fff; border-color: #121212; }
 
+.prev-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid #ccc;
+  margin-top: 16px;
+  font-family: 'Libre Franklin', sans-serif;
+}
+.prev-next a {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  background: #fff;
+  transition: background 0.15s;
+}
+.prev-next a:hover { background: #eee; text-decoration: none; }
+.prev-next .pn-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #999;
+  display: block;
+  margin-bottom: 2px;
+}
+.prev-next .pn-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+}
+.prev-next .pn-placeholder { visibility: hidden; padding: 8px 16px; border: 1px solid transparent; }
+.prev-next .pn-index {
+  font-size: 12px;
+  color: #666;
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+}
+.prev-next .pn-index:hover { background: #eee; }
+
 .disclaimer {
   text-align: center;
   font-family: 'Libre Franklin', sans-serif;
