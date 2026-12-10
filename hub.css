@@ -166,6 +166,97 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   letter-spacing: 2px;
 }
 
+/* Poll section */
+.poll-section {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  padding: 40px 20px 0;
+  border-top: 1px solid #2a2a2a;
+}
+.poll-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: #f4f1ec;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.poll-questions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.poll-q h3 {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.poll-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.poll-btn {
+  background: #1a1a1a;
+  color: #ccc;
+  border: 1px solid #333;
+  border-left-width: 4px;
+  padding: 10px 14px;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s, color 0.2s;
+}
+.poll-btn:hover {
+  background: #252525;
+  color: #f4f1ec;
+}
+.poll-results {
+  display: none;
+}
+.poll-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.poll-bar-label {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  color: #aaa;
+  width: 120px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.poll-bar-track {
+  flex: 1;
+  height: 20px;
+  background: #1a1a1a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.poll-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  min-width: 2px;
+}
+.poll-bar-pct {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  color: #888;
+  width: 35px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .poll-questions {
+    grid-template-columns: 1fr;
+  }
+}
+
 .footer-note {
   text-align: center;
   font-family: 'Libre Franklin', sans-serif;

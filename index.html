@@ -151,10 +151,141 @@
 
 </div>
 
+<div class="poll-section">
+  <h2 class="poll-title">What do you think?</h2>
+
+  <div class="poll-questions">
+    <div class="poll-q" id="poll-likely">
+      <h3>Which scenario is most likely?</h3>
+      <div class="poll-options" data-question="likely"></div>
+      <div class="poll-results" data-question="likely"></div>
+    </div>
+    <div class="poll-q" id="poll-hope">
+      <h3>Which one do you hope for?</h3>
+      <div class="poll-options" data-question="hope"></div>
+      <div class="poll-results" data-question="hope"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://qvexljfsaqaeuobagddv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_LXslOiGCS6J3JbyiYm2Egw_ZIo4Qipm';
+
+const TRACKS = [
+  { slug: 'optimistic', name: 'The Golden Path', color: '#3a7d44' },
+  { slug: 'apocalypse', name: 'The Fall', color: '#8b2500' },
+  { slug: 'ai-golden', name: 'The Uplift', color: '#d4a017' },
+  { slug: 'ai-dystopia', name: 'The Displacement', color: '#7a3b2e' },
+  { slug: 'second-coming', name: 'The Revelation', color: '#c4a000' },
+  { slug: 'wrath-of-god', name: 'The Reckoning', color: '#8b0000' },
+  { slug: 'good-aliens', name: 'The Gift', color: '#2d8b57' },
+  { slug: 'evil-aliens', name: 'The Siege', color: '#4a6e8a' },
+];
+
+function getVoterId() {
+  let id = localStorage.getItem('fn_voter_id');
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem('fn_voter_id', id);
+  }
+  return id;
+}
+
+function getVotes() {
+  return JSON.parse(localStorage.getItem('fn_votes') || '{}');
+}
+
+function saveVote(question) {
+  const votes = getVotes();
+  votes[question] = true;
+  localStorage.setItem('fn_votes', JSON.stringify(votes));
+}
+
+function hasVoted(question) {
+  return getVotes()[question] === true;
+}
+
+async function submitVote(question, track) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/poll_votes`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+    },
+    body: JSON.stringify({
+      question,
+      track,
+      voter_id: getVoterId(),
+    }),
+  });
+  if (res.ok) {
+    saveVote(question);
+    renderResults(question);
+  }
+}
+
+async function fetchResults() {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_poll_results`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+    },
+  });
+  if (res.ok) return res.json();
+  return [];
+}
+
+function renderOptions(question) {
+  const container = document.querySelector(`.poll-options[data-question="${question}"]`);
+  container.innerHTML = TRACKS.map(t =>
+    `<button class="poll-btn" data-track="${t.slug}" style="border-color:${t.color};"
+       onclick="submitVote('${question}','${t.slug}')">${t.name}</button>`
+  ).join('');
+}
+
+async function renderResults(question) {
+  const results = await fetchResults();
+  const qResults = results.filter(r => r.question === question);
+  const total = qResults.reduce((s, r) => s + Number(r.votes), 0);
+
+  const optionsEl = document.querySelector(`.poll-options[data-question="${question}"]`);
+  const resultsEl = document.querySelector(`.poll-results[data-question="${question}"]`);
+
+  optionsEl.style.display = 'none';
+  resultsEl.style.display = 'block';
+
+  resultsEl.innerHTML = TRACKS.map(t => {
+    const r = qResults.find(x => x.track === t.slug);
+    const votes = r ? Number(r.votes) : 0;
+    const pct = total > 0 ? Math.round((votes / total) * 100) : 0;
+    return `<div class="poll-bar-row">
+      <span class="poll-bar-label">${t.name}</span>
+      <div class="poll-bar-track">
+        <div class="poll-bar-fill" style="width:${pct}%;background:${t.color};"></div>
+      </div>
+      <span class="poll-bar-pct">${pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+// Initialize
+['likely', 'hope'].forEach(q => {
+  if (hasVoted(q)) {
+    renderResults(q);
+  } else {
+    renderOptions(q);
+  }
+});
+</script>
+
 <div class="footer-note">
   All stories are fictional — a creative exercise in speculative journalism,
-  not a prediction. Each scenario diverges from the same starting point
-  across thirteen editions spanning a thousand years.
+  not a prediction. Eight scenarios, thirteen editions each,
+  spanning a thousand years.
   <br><br>
   <a href="https://johndimm.org" style="color: #777; text-decoration: none;">© 2027 John Dimm</a>
 </div>
