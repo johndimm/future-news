@@ -231,6 +231,25 @@ async function submitVote(question, track) {
   }
 }
 
+async function changeVote(question) {
+  const voterId = getVoterId();
+  await fetch(`${SUPABASE_URL}/rest/v1/poll_votes?question=eq.${question}&voter_id=eq.${voterId}`, {
+    method: 'DELETE',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+    },
+  });
+  const votes = getVotes();
+  delete votes[question];
+  localStorage.setItem('fn_votes', JSON.stringify(votes));
+  const optionsEl = document.querySelector(`.poll-options[data-question="${question}"]`);
+  const resultsEl = document.querySelector(`.poll-results[data-question="${question}"]`);
+  optionsEl.style.display = 'block';
+  resultsEl.style.display = 'none';
+  renderOptions(question);
+}
+
 async function fetchResults() {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_poll_results`, {
     method: 'POST',
@@ -274,7 +293,7 @@ async function renderResults(question) {
       </div>
       <span class="poll-bar-pct">${pct}%</span>
     </div>`;
-  }).join('');
+  }).join('') + `<div class="poll-change"><a href="#" onclick="event.preventDefault();changeVote('${question}')">Change vote</a></div>`;
 }
 
 // Initialize

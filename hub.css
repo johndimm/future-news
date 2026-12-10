@@ -250,6 +250,19 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   width: 35px;
   flex-shrink: 0;
 }
+.poll-change {
+  text-align: center;
+  margin-top: 10px;
+}
+.poll-change a {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  color: #666;
+  text-decoration: none;
+}
+.poll-change a:hover {
+  color: #aaa;
+}
 
 @media (max-width: 700px) {
   .poll-questions {
