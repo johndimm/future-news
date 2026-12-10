@@ -168,7 +168,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 
 /* Poll section */
 .poll-section {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto 40px;
   padding: 40px 20px 0;
   border-top: 1px solid #2a2a2a;
@@ -182,8 +182,8 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 }
 .poll-questions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
 }
 .poll-q h3 {
   font-family: 'Libre Franklin', sans-serif;

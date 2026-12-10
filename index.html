@@ -165,6 +165,11 @@
       <div class="poll-options" data-question="hope"></div>
       <div class="poll-results" data-question="hope"></div>
     </div>
+    <div class="poll-q" id="poll-fear">
+      <h3>Which one do you fear the most?</h3>
+      <div class="poll-options" data-question="fear"></div>
+      <div class="poll-results" data-question="fear"></div>
+    </div>
   </div>
 </div>
 
@@ -273,7 +278,7 @@ async function renderResults(question) {
 }
 
 // Initialize
-['likely', 'hope'].forEach(q => {
+['likely', 'hope', 'fear'].forEach(q => {
   if (hasVoted(q)) {
     renderResults(q);
   } else {
