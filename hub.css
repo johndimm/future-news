@@ -213,6 +213,11 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   background: #252525;
   color: #f4f1ec;
 }
+.poll-divider {
+  height: 1px;
+  background: #333;
+  margin: 6px 0;
+}
 .poll-results {
   display: none;
 }

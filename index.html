@@ -178,14 +178,14 @@ const SUPABASE_URL = 'https://qvexljfsaqaeuobagddv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_LXslOiGCS6J3JbyiYm2Egw_ZIo4Qipm';
 
 const TRACKS = [
-  { slug: 'optimistic', name: 'The Golden Path', color: '#3a7d44' },
-  { slug: 'apocalypse', name: 'The Fall', color: '#8b2500' },
-  { slug: 'ai-golden', name: 'The Uplift', color: '#d4a017' },
-  { slug: 'ai-dystopia', name: 'The Displacement', color: '#7a3b2e' },
-  { slug: 'second-coming', name: 'The Revelation', color: '#c4a000' },
-  { slug: 'wrath-of-god', name: 'The Reckoning', color: '#8b0000' },
-  { slug: 'good-aliens', name: 'The Gift', color: '#2d8b57' },
-  { slug: 'evil-aliens', name: 'The Siege', color: '#4a6e8a' },
+  { slug: 'optimistic', name: 'The Golden Path', color: '#3a7d44', group: 'bright' },
+  { slug: 'ai-golden', name: 'The Uplift', color: '#d4a017', group: 'bright' },
+  { slug: 'second-coming', name: 'The Revelation', color: '#c4a000', group: 'bright' },
+  { slug: 'good-aliens', name: 'The Gift', color: '#2d8b57', group: 'bright' },
+  { slug: 'apocalypse', name: 'The Fall', color: '#8b2500', group: 'dark' },
+  { slug: 'ai-dystopia', name: 'The Displacement', color: '#7a3b2e', group: 'dark' },
+  { slug: 'wrath-of-god', name: 'The Reckoning', color: '#8b0000', group: 'dark' },
+  { slug: 'evil-aliens', name: 'The Siege', color: '#4a6e8a', group: 'dark' },
 ];
 
 function getVoterId() {
@@ -265,10 +265,17 @@ async function fetchResults() {
 
 function renderOptions(question) {
   const container = document.querySelector(`.poll-options[data-question="${question}"]`);
-  container.innerHTML = TRACKS.map(t =>
-    `<button class="poll-btn" data-track="${t.slug}" style="border-color:${t.color};"
-       onclick="submitVote('${question}','${t.slug}')">${t.name}</button>`
-  ).join('');
+  let html = '';
+  let lastGroup = '';
+  TRACKS.forEach(t => {
+    if (lastGroup && t.group !== lastGroup) {
+      html += '<div class="poll-divider"></div>';
+    }
+    html += `<button class="poll-btn" data-track="${t.slug}" style="border-color:${t.color};"
+       onclick="submitVote('${question}','${t.slug}')">${t.name}</button>`;
+    lastGroup = t.group;
+  });
+  container.innerHTML = html;
 }
 
 async function renderResults(question) {
@@ -282,18 +289,26 @@ async function renderResults(question) {
   optionsEl.style.display = 'none';
   resultsEl.style.display = 'block';
 
-  resultsEl.innerHTML = TRACKS.map(t => {
+  let html = '';
+  let lastGroup = '';
+  TRACKS.forEach(t => {
+    if (lastGroup && t.group !== lastGroup) {
+      html += '<div class="poll-divider"></div>';
+    }
     const r = qResults.find(x => x.track === t.slug);
     const votes = r ? Number(r.votes) : 0;
     const pct = total > 0 ? Math.round((votes / total) * 100) : 0;
-    return `<div class="poll-bar-row">
+    html += `<div class="poll-bar-row">
       <span class="poll-bar-label">${t.name}</span>
       <div class="poll-bar-track">
         <div class="poll-bar-fill" style="width:${pct}%;background:${t.color};"></div>
       </div>
       <span class="poll-bar-pct">${pct}%</span>
     </div>`;
-  }).join('') + `<div class="poll-change"><a href="#" onclick="event.preventDefault();changeVote('${question}')">Change vote</a></div>`;
+    lastGroup = t.group;
+  });
+  html += `<div class="poll-change"><a href="#" onclick="event.preventDefault();changeVote('${question}')">Change vote</a></div>`;
+  resultsEl.innerHTML = html;
 }
 
 // Initialize
