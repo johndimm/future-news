@@ -245,7 +245,7 @@ async function changeVote(question) {
   localStorage.setItem('fn_votes', JSON.stringify(votes));
   const optionsEl = document.querySelector(`.poll-options[data-question="${question}"]`);
   const resultsEl = document.querySelector(`.poll-results[data-question="${question}"]`);
-  optionsEl.style.display = 'block';
+  optionsEl.style.display = '';
   resultsEl.style.display = 'none';
   renderOptions(question);
 }
