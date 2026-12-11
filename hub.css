@@ -1,6 +1,6 @@
 /* hub.css — shared styles for the hub page and all track timeline pages */
 
-body { background: #121212; color: #e0ddd5; padding: 0; }
+body { background: #f4f1ec; color: #222; padding: 0; }
 
 .hero {
   text-align: center;
@@ -11,20 +11,20 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .hero h1 {
   font-family: 'Chomsky', serif;
   font-size: 48px;
-  color: #f4f1ec;
+  color: #121212;
   margin-bottom: 8px;
 }
 .hero .tagline {
   font-family: 'Playfair Display', serif;
   font-size: 20px;
   font-style: italic;
-  color: #999;
+  color: #555;
   margin-bottom: 6px;
 }
 .hero .subtitle {
   font-family: 'Libre Franklin', sans-serif;
   font-size: 13px;
-  color: #666;
+  color: #777;
   max-width: 600px;
   margin: 0 auto;
   line-height: 1.6;
@@ -44,7 +44,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, transparent, #444 5%, #444 95%, transparent);
+  background: linear-gradient(to bottom, transparent, #ccc 5%, #ccc 95%, transparent);
   transform: translateX(-50%);
 }
 
@@ -64,8 +64,8 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .entry-year .dot {
   width: 14px;
   height: 14px;
-  background: #f4f1ec;
-  border: 3px solid #666;
+  background: #fff;
+  border: 3px solid #999;
   border-radius: 50%;
   margin: 0 auto;
   position: relative;
@@ -86,8 +86,8 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 }
 
 .entry-card {
-  background: #1a1a1a;
-  border: 1px solid #333;
+  background: #fff;
+  border: 1px solid #ddd;
   padding: 18px 20px;
   text-decoration: none;
   color: inherit;
@@ -95,7 +95,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   transition: border-color 0.2s, transform 0.2s;
 }
 .entry-card:hover {
-  border-color: #888;
+  border-color: #999;
   transform: translateY(-2px);
   text-decoration: none;
 }
@@ -114,7 +114,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
-  color: #f4f1ec;
+  color: #121212;
   margin-bottom: 10px;
 }
 
@@ -125,10 +125,10 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .entry-card .card-stories li {
   font-family: 'Libre Franklin', sans-serif;
   font-size: 12.5px;
-  color: #999;
+  color: #555;
   line-height: 1.4;
   padding: 4px 0;
-  border-top: 1px solid #2a2a2a;
+  border-top: 1px solid #eee;
 }
 .entry-card .card-stories li .story-category {
   font-weight: 700;
@@ -142,13 +142,13 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   font-family: 'Libre Franklin', sans-serif;
   font-size: 12px;
   font-weight: 700;
-  color: #aaa;
+  color: #666;
   margin-top: 10px;
   display: inline-block;
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
-.entry-card:hover .read-link { color: #f4f1ec; }
+.entry-card:hover .read-link { color: #121212; }
 
 .gap-marker {
   text-align: center;
@@ -158,8 +158,8 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .gap-marker span {
   font-family: 'Libre Franklin', sans-serif;
   font-size: 11px;
-  color: #555;
-  background: #121212;
+  color: #999;
+  background: #f4f1ec;
   padding: 0 12px;
   position: relative;
   z-index: 1;
@@ -171,12 +171,12 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   max-width: 1100px;
   margin: 0 auto 40px;
   padding: 40px 20px 0;
-  border-top: 1px solid #2a2a2a;
+  border-top: 1px solid #ccc;
 }
 .poll-title {
   font-family: 'Playfair Display', serif;
   font-size: 24px;
-  color: #f4f1ec;
+  color: #121212;
   text-align: center;
   margin-bottom: 30px;
 }
@@ -188,7 +188,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .poll-q h3 {
   font-family: 'Libre Franklin', sans-serif;
   font-size: 14px;
-  color: #aaa;
+  color: #555;
   margin-bottom: 14px;
   text-align: center;
 }
@@ -198,9 +198,9 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   gap: 8px;
 }
 .poll-btn {
-  background: #1a1a1a;
-  color: #ccc;
-  border: 1px solid #333;
+  background: #fff;
+  color: #333;
+  border: 1px solid #ddd;
   border-left-width: 4px;
   padding: 10px 14px;
   font-family: 'Libre Franklin', sans-serif;
@@ -210,12 +210,12 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   transition: background 0.2s, color 0.2s;
 }
 .poll-btn:hover {
-  background: #252525;
-  color: #f4f1ec;
+  background: #f0ede6;
+  color: #121212;
 }
 .poll-divider {
   height: 1px;
-  background: #333;
+  background: #ddd;
   margin: 6px 0;
 }
 .poll-results {
@@ -230,7 +230,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .poll-bar-label {
   font-family: 'Libre Franklin', sans-serif;
   font-size: 12px;
-  color: #aaa;
+  color: #555;
   width: 120px;
   text-align: right;
   flex-shrink: 0;
@@ -238,7 +238,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .poll-bar-track {
   flex: 1;
   height: 20px;
-  background: #1a1a1a;
+  background: #e8e4de;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -279,9 +279,9 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   text-align: center;
   font-family: 'Libre Franklin', sans-serif;
   font-size: 11px;
-  color: #555;
+  color: #888;
   padding: 30px 20px;
-  border-top: 1px solid #2a2a2a;
+  border-top: 1px solid #ccc;
   max-width: 600px;
   margin: 0 auto;
   line-height: 1.6;
@@ -291,19 +291,19 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .nav-bar {
   text-align: center;
   padding: 10px;
-  background: #1a1a1a;
-  border-bottom: 1px solid #333;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
   margin-bottom: 0;
 }
 .nav-bar a {
-  color: #aaa;
+  color: #555;
   text-decoration: none;
   font-family: 'Libre Franklin', sans-serif;
   font-size: 12px;
   padding: 4px 10px;
   transition: color 0.2s;
 }
-.nav-bar a:hover { color: #f4f1ec; }
+.nav-bar a:hover { color: #121212; }
 
 /* ============================================
    HUB PAGE — scenario track cards
@@ -353,7 +353,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   text-align: center;
   margin-top: 20px;
   margin-bottom: -12px;
-  border-top: 1px solid #2a2a2a;
+  border-top: 1px solid #ccc;
   padding-top: 20px;
 }
 .pair-label:first-child {
@@ -363,8 +363,8 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 }
 
 .track-card {
-  background: #1a1a1a;
-  border: 1px solid #333;
+  background: #fff;
+  border: 1px solid #ddd;
   padding: 28px 24px;
   text-decoration: none;
   color: inherit;
@@ -382,9 +382,9 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   height: 3px;
 }
 .track-card:hover {
-  border-color: #666;
+  border-color: #999;
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
   text-decoration: none;
 }
 
@@ -397,7 +397,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   font-family: 'Playfair Display', serif;
   font-size: 22px;
   font-weight: 700;
-  color: #f4f1ec;
+  color: #121212;
   margin-bottom: 4px;
 }
 .track-card .track-subtitle {
@@ -411,7 +411,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
 .track-card .track-desc {
   font-family: 'Libre Franklin', sans-serif;
   font-size: 13px;
-  color: #999;
+  color: #555;
   line-height: 1.6;
   margin-bottom: 14px;
 }
@@ -419,9 +419,9 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   font-family: 'Playfair Display', serif;
   font-size: 14px;
   font-style: italic;
-  color: #bbb;
+  color: #444;
   line-height: 1.4;
-  border-top: 1px solid #2a2a2a;
+  border-top: 1px solid #e0ddd5;
   padding-top: 12px;
   margin-bottom: 12px;
 }
@@ -432,7 +432,7 @@ body { background: #121212; color: #e0ddd5; padding: 0; }
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
-.track-card:hover .track-enter { color: #f4f1ec; }
+.track-card:hover .track-enter { color: #121212; }
 
 /* Full-width optimistic card */
 .track-card.full-width {
