@@ -52,6 +52,24 @@
   switcher.innerHTML = swHtml;
   nav.after(switcher);
 
+  // Position tooltips with JS so they stay on screen
+  switcher.querySelectorAll('.ts-link').forEach(link => {
+    const tip = link.querySelector('.ts-tooltip');
+    if (!tip) return;
+    link.addEventListener('mouseenter', function() {
+      const rect = link.getBoundingClientRect();
+      tip.style.display = 'block';
+      let left = rect.left + rect.width / 2 - 120;
+      if (left < 8) left = 8;
+      if (left + 240 > window.innerWidth - 8) left = window.innerWidth - 248;
+      tip.style.left = left + 'px';
+      tip.style.top = (rect.bottom + 6) + 'px';
+    });
+    link.addEventListener('mouseleave', function() {
+      tip.style.display = 'none';
+    });
+  });
+
   // --- Disclaimer + footer ---
   const pnEl = document.querySelector('.prev-next');
   if (pnEl) {

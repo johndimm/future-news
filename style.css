@@ -328,10 +328,7 @@ a:hover { text-decoration: underline; }
 .track-switcher a:hover { text-decoration: underline; }
 .ts-tooltip {
   display: none;
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  position: fixed;
   background: #fff;
   color: #333;
   border: 1px solid #ccc;
@@ -343,7 +340,6 @@ a:hover { text-decoration: underline; }
   line-height: 1.5;
   text-align: left;
   z-index: 100;
-  margin-bottom: 8px;
   pointer-events: none;
 }
 .ts-tooltip strong {
@@ -352,7 +348,6 @@ a:hover { text-decoration: underline; }
   margin-bottom: 4px;
   color: #121212;
 }
-.track-switcher a:hover .ts-tooltip { display: block; }
 .track-switcher .ts-current {
   font-weight: 700;
   border-bottom: 2px solid currentColor;
