@@ -30,11 +30,14 @@
   // --- Nav bar ---
   const nav = document.createElement('div');
   nav.className = 'nav-bar';
+  const yi = YEARS.indexOf(year);
   let navHtml = '<a href="../favorites.html">Favorites</a> ';
+  if (yi > 0) navHtml += `<a href="${YEARS[yi-1]}.html" class="nav-prev">&larr; ${YEARS[yi-1]}</a> `;
   YEARS.forEach(y => {
     const cls = y === year ? ' class="current"' : '';
     navHtml += `<a href="${y}.html"${cls}>${y}</a> `;
   });
+  if (yi < YEARS.length - 1) navHtml += `<a href="${YEARS[yi+1]}.html" class="nav-next">${YEARS[yi+1]} &rarr;</a>`;
   nav.innerHTML = navHtml;
   body.insertBefore(nav, body.firstChild);
 

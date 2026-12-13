@@ -233,6 +233,7 @@ h4.small-headline {
 }
 .nav-bar a:hover { background: #eee; }
 .nav-bar a.current { background: #121212; color: #fff; border-color: #121212; }
+.nav-bar a.nav-prev, .nav-bar a.nav-next { font-weight: 700; }
 
 .prev-next {
   display: flex;
