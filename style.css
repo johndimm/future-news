@@ -323,8 +323,36 @@ a:hover { text-decoration: underline; }
 .track-switcher a {
   text-decoration: none;
   font-weight: 600;
+  position: relative;
 }
 .track-switcher a:hover { text-decoration: underline; }
+.ts-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #333;
+  border: 1px solid #ccc;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  padding: 10px 14px;
+  width: 240px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  z-index: 100;
+  margin-bottom: 8px;
+  pointer-events: none;
+}
+.ts-tooltip strong {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 4px;
+  color: #121212;
+}
+.track-switcher a:hover .ts-tooltip { display: block; }
 .track-switcher .ts-current {
   font-weight: 700;
   border-bottom: 2px solid currentColor;
