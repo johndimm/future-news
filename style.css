@@ -352,6 +352,8 @@ a:hover { text-decoration: underline; }
   font-weight: 700;
   border-bottom: 2px solid currentColor;
   padding-bottom: 1px;
+  position: relative;
+  cursor: default;
 }
 
 @media (max-width: 900px) {

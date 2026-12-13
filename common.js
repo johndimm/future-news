@@ -44,16 +44,16 @@
   let swHtml = '<span class="ts-label">Switch track:</span>';
   TRACKS.forEach(t => {
     if (t.slug === track) {
-      swHtml += `<span class="ts-current" style="color:${t.color};">${t.short}</span>`;
+      swHtml += `<span class="ts-current ts-has-tip" style="color:${t.color};">${t.short}<span class="ts-tooltip"><strong>${t.name}</strong><br>${t.desc}</span></span>`;
     } else {
-      swHtml += `<a href="../${t.slug}/${year}.html" style="color:${t.color};" class="ts-link">${t.short}<span class="ts-tooltip"><strong>${t.name}</strong><br>${t.desc}</span></a>`;
+      swHtml += `<a href="../${t.slug}/${year}.html" style="color:${t.color};" class="ts-link ts-has-tip">${t.short}<span class="ts-tooltip"><strong>${t.name}</strong><br>${t.desc}</span></a>`;
     }
   });
   switcher.innerHTML = swHtml;
   nav.after(switcher);
 
   // Position tooltips with JS so they stay on screen
-  switcher.querySelectorAll('.ts-link').forEach(link => {
+  switcher.querySelectorAll('.ts-has-tip').forEach(link => {
     const tip = link.querySelector('.ts-tooltip');
     if (!tip) return;
     link.addEventListener('mouseenter', function() {
