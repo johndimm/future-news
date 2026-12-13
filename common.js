@@ -32,13 +32,27 @@
   nav.className = 'nav-bar';
   const yi = YEARS.indexOf(year);
   let navHtml = '<a href="../favorites.html">Favorites</a> ';
-  if (yi > 0) navHtml += `<a href="${YEARS[yi-1]}.html" class="nav-prev">&larr; ${YEARS[yi-1]}</a> `;
   YEARS.forEach(y => {
     const cls = y === year ? ' class="current"' : '';
     navHtml += `<a href="${y}.html"${cls}>${y}</a> `;
   });
-  if (yi < YEARS.length - 1) navHtml += `<a href="${YEARS[yi+1]}.html" class="nav-next">${YEARS[yi+1]} &rarr;</a>`;
   nav.innerHTML = navHtml;
+
+  // --- Big side arrows for prev/next ---
+  if (yi > 0) {
+    const prev = document.createElement('a');
+    prev.href = YEARS[yi-1] + '.html';
+    prev.className = 'side-nav side-prev';
+    prev.innerHTML = `<span class="side-arrow">&lsaquo;</span><span class="side-year">${YEARS[yi-1]}</span>`;
+    body.appendChild(prev);
+  }
+  if (yi < YEARS.length - 1) {
+    const next = document.createElement('a');
+    next.href = YEARS[yi+1] + '.html';
+    next.className = 'side-nav side-next';
+    next.innerHTML = `<span class="side-arrow">&rsaquo;</span><span class="side-year">${YEARS[yi+1]}</span>`;
+    body.appendChild(next);
+  }
   body.insertBefore(nav, body.firstChild);
 
   // --- Track switcher with tooltips ---
