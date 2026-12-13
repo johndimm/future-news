@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favorites — Future News</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { max-width: 800px; margin: 0 auto; padding: 20px; }
+.fav-header {
+  text-align: center;
+  border-bottom: 2px solid #000;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+.fav-header h1 {
+  font-family: 'Chomsky', serif;
+  font-size: 36px;
+  margin-bottom: 4px;
+}
+.fav-header p {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 13px;
+  color: #666;
+}
+.fav-item {
+  border-bottom: 1px solid #ddd;
+  padding: 14px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.fav-item:last-child { border-bottom: none; }
+.fav-meta {
+  flex-shrink: 0;
+  width: 100px;
+  text-align: right;
+}
+.fav-track {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.fav-year {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  color: #888;
+}
+.fav-body { flex: 1; }
+.fav-kicker {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #666;
+  margin-bottom: 2px;
+}
+.fav-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #121212;
+}
+.fav-headline a { color: inherit; text-decoration: none; }
+.fav-headline a:hover { text-decoration: underline; }
+.fav-remove {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 11px;
+  color: #999;
+  cursor: pointer;
+  margin-top: 4px;
+  display: inline-block;
+}
+.fav-remove:hover { color: #c00; }
+.fav-empty {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Libre Franklin', sans-serif;
+  color: #888;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.fav-back {
+  text-align: center;
+  margin-top: 20px;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 13px;
+}
+.fav-back a { color: #333; }
+</style>
+</head>
+<body>
+
+<div class="fav-header">
+  <h1>Saved Articles</h1>
+  <p>Your bookmarked headlines across all tracks and years</p>
+</div>
+
+<div id="fav-list"></div>
+
+<div class="fav-back">
+  <a href="index.html">&larr; Back to the front page</a>
+</div>
+
+<script>
+const STORAGE_KEY = 'fn_favorites';
+
+const TRACK_INFO = {
+  'optimistic': { name: 'Golden Path', color: '#3a7d44' },
+  'apocalypse': { name: 'The Fall', color: '#8b2500' },
+  'ai-golden': { name: 'The Uplift', color: '#d4a017' },
+  'ai-dystopia': { name: 'Displacement', color: '#7a3b2e' },
+  'second-coming': { name: 'Revelation', color: '#c4a000' },
+  'wrath-of-god': { name: 'Reckoning', color: '#8b0000' },
+  'good-aliens': { name: 'The Gift', color: '#2d8b57' },
+  'evil-aliens': { name: 'The Siege', color: '#4a6e8a' },
+};
+
+function getFavorites() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+}
+
+function saveFavorites(favs) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(favs));
+}
+
+function render() {
+  const favs = getFavorites();
+  const list = document.getElementById('fav-list');
+
+  if (favs.length === 0) {
+    list.innerHTML = '<div class="fav-empty">No saved articles yet.<br>Click the &#9734; next to any headline to save it here.</div>';
+    return;
+  }
+
+  favs.sort((a, b) => (b.added || 0) - (a.added || 0));
+
+  list.innerHTML = favs.map((f, i) => {
+    const info = TRACK_INFO[f.track] || { name: f.track, color: '#666' };
+    const url = f.track + '/' + f.year + '.html';
+    return `<div class="fav-item">
+      <div class="fav-meta">
+        <div class="fav-track" style="color:${info.color};">${info.name}</div>
+        <div class="fav-year">${f.year}</div>
+      </div>
+      <div class="fav-body">
+        ${f.kicker ? '<div class="fav-kicker">' + f.kicker + '</div>' : ''}
+        <div class="fav-headline"><a href="${url}">${f.headline}</a></div>
+        <span class="fav-remove" onclick="removeFav(${i})">Remove</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function removeFav(index) {
+  const favs = getFavorites();
+  favs.splice(index, 1);
+  saveFavorites(favs);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
