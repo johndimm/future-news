@@ -87,27 +87,11 @@
     });
   });
 
-  // --- Disclaimer + footer ---
+  // Remove bottom prev-next if present
   const pnEl = document.querySelector('.prev-next');
-  if (pnEl) {
-    // Build prev/next
-    const yi = YEARS.indexOf(year);
-    let pnHtml = '';
-    if (yi > 0) {
-      pnHtml += `<a href="${YEARS[yi-1]}.html"><span class="pn-label">Previous</span><span class="pn-year">&larr; ${YEARS[yi-1]}</span></a>`;
-    } else {
-      pnHtml += '<span class="pn-placeholder">placeholder</span>';
-    }
-    pnHtml += '<a href="../favorites.html" class="pn-index">Favorites</a>';
-    if (yi < YEARS.length - 1) {
-      pnHtml += `<a href="${YEARS[yi+1]}.html"><span class="pn-label">Next</span><span class="pn-year">${YEARS[yi+1]} &rarr;</span></a>`;
-    } else {
-      pnHtml += '<span class="pn-placeholder">placeholder</span>';
-    }
-    pnEl.innerHTML = pnHtml;
-  }
+  if (pnEl) pnEl.remove();
 
-  // Replace or create disclaimer
+  // --- Disclaimer ---
   let disclaimer = document.querySelector('.disclaimer');
   if (!disclaimer) {
     disclaimer = document.createElement('div');
