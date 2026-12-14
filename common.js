@@ -100,10 +100,12 @@
   }
   disclaimer.innerHTML = 'THIS IS A FICTIONAL NEWSPAPER. ALL STORIES ARE INVENTED. NOT A REAL NEWSPAPER.<br><a href="https://johndimm.org" style="color: #777; text-decoration: none;">© 2027 John Dimm</a>';
 
-  // --- Generator UI ---
+  // --- Generator UI (local dev only) ---
+  const isLocalDev = ['localhost','127.0.0.1',''].includes(location.hostname);
   const GEN_PORT = 3778;
   const genBar = document.createElement('div');
   genBar.className = 'gen-bar';
+  if (!isLocalDev) genBar.style.display = 'none';
   genBar.innerHTML = `
     <input type="text" class="gen-direction" placeholder="Direction: e.g. 'what happened to Trump?' or 'more skepticism'">
     <button class="gen-btn">Generate</button>
