@@ -100,6 +100,168 @@
   }
   disclaimer.innerHTML = 'THIS IS A FICTIONAL NEWSPAPER. ALL STORIES ARE INVENTED. NOT A REAL NEWSPAPER.<br><a href="https://johndimm.org" style="color: #777; text-decoration: none;">© 2027 John Dimm</a>';
 
+  // --- Generator UI ---
+  const GEN_PORT = 3778;
+  const genBar = document.createElement('div');
+  genBar.className = 'gen-bar';
+  genBar.innerHTML = `
+    <input type="text" class="gen-direction" placeholder="Direction: e.g. 'what happened to Trump?' or 'more skepticism'">
+    <button class="gen-btn">Generate</button>
+    <button class="gen-save-btn" style="display:none;">Save to file</button>
+    <span class="gen-status"></span>
+  `;
+  disclaimer.before(genBar);
+
+  const genInput = genBar.querySelector('.gen-direction');
+  const genBtn = genBar.querySelector('.gen-btn');
+  const genSaveBtn = genBar.querySelector('.gen-save-btn');
+  const genStatus = genBar.querySelector('.gen-status');
+
+  let generatedArticles = [];
+
+  genBtn.addEventListener('click', function() {
+    const direction = genInput.value.trim();
+    genBtn.disabled = true;
+    genBtn.textContent = 'Generating...';
+    genSaveBtn.style.display = 'none';
+    genStatus.textContent = '';
+    generatedArticles = [];
+
+    // Clear existing content (keep masthead)
+    const banner = document.querySelector('.wide-banner');
+    const grid = document.querySelector('.main-grid');
+    const bottomGrid = document.querySelector('.bottom-grid');
+    if (banner) banner.remove();
+    if (grid) grid.remove();
+    if (bottomGrid) bottomGrid.remove();
+
+    // Create a container for streamed articles
+    const streamContainer = document.createElement('div');
+    streamContainer.className = 'stream-container';
+    const masthead = document.querySelector('.masthead');
+    if (masthead) masthead.after(streamContainer);
+
+    const url = `http://localhost:${GEN_PORT}/generate?track=${encodeURIComponent(track)}&year=${encodeURIComponent(year)}&direction=${encodeURIComponent(direction)}`;
+    const source = new EventSource(url);
+    let articleCount = 0;
+
+    source.onmessage = function(event) {
+      const data = JSON.parse(event.data);
+
+      if (data.type === 'article') {
+        articleCount++;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'gen-article-fade';
+        wrapper.innerHTML = data.html;
+        streamContainer.appendChild(wrapper);
+        generatedArticles.push(data.html);
+        genStatus.textContent = `${articleCount} articles...`;
+        // Trigger fade-in
+        requestAnimationFrame(() => wrapper.classList.add('visible'));
+        // Re-attach favorite stars to new headlines
+        wrapper.querySelectorAll('h1.lead-headline, h2.secondary-headline, h3.tertiary-headline, h4.small-headline').forEach(el => {
+          if (el.closest('.index-box')) return;
+          attachStar(el);
+        });
+      }
+
+      if (data.type === 'done') {
+        source.close();
+        genBtn.disabled = false;
+        genBtn.textContent = 'Regenerate';
+        genSaveBtn.style.display = '';
+        genStatus.textContent = `Done — ${articleCount} articles`;
+      }
+
+      if (data.type === 'error') {
+        source.close();
+        genBtn.disabled = false;
+        genBtn.textContent = 'Generate';
+        genStatus.textContent = 'Error: ' + data.message;
+      }
+    };
+
+    source.onerror = function() {
+      source.close();
+      genBtn.disabled = false;
+      genBtn.textContent = 'Generate';
+      genStatus.textContent = 'Connection error — is generate_server.py running on port ' + GEN_PORT + '?';
+    };
+  });
+
+  genSaveBtn.addEventListener('click', function() {
+    // Build the full page HTML from the current DOM
+    const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML
+      // Remove the generated UI elements from saved version
+      .replace(/<div class="nav-bar">[\s\S]*?<\/div>/, '')
+      .replace(/<div class="track-switcher">[\s\S]*?<\/div>/, '');
+
+    // Actually, build it cleanly from the generated articles
+    const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const d = new Date(parseInt(year), 11, 31);
+    const dayName = dayNames[d.getDay()];
+
+    let pageHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The New York Front Page - ${dayName}, December 31, ${year}</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-track="${track}" data-year="${year}">
+<header class="masthead">
+  <div class="masthead-top">
+    <span>${dayName}, December 31, ${year}</span>
+    <span></span>
+    <span>Today's Paper</span>
+  </div>
+  <div class="masthead-title">The New York Front Page</div>
+  <div class="masthead-subtitle">"Tomorrow's News Today"</div>
+  <div class="edition-line">
+    <span>VOL. CLXXVI . . No. 61,059</span>
+    <span>NEW YORK, ${dayName.toUpperCase()}, DECEMBER 31, ${year}</span>
+    <span>Late Edition</span>
+  </div>
+</header>
+
+${generatedArticles.join('\n\n')}
+
+<div class="prev-next"></div>
+<script src="../common.js"><\/script>
+</body>
+</html>`;
+
+    fetch(`http://localhost:${GEN_PORT}/save`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ track, year, html: pageHtml })
+    })
+    .then(r => r.json())
+    .then(() => { genStatus.textContent = 'Saved! Reloading...'; setTimeout(() => location.reload(), 500); })
+    .catch(e => { genStatus.textContent = 'Save error: ' + e.message; });
+  });
+
+  function attachStar(el) {
+    const headline = el.textContent.trim();
+    const id = track + '-' + year + '-' + makeId(headline);
+    const kickerEl = el.previousElementSibling;
+    const kicker = (kickerEl && kickerEl.classList.contains('kicker')) ? kickerEl.textContent.trim() : '';
+    const star = document.createElement('span');
+    star.className = 'fav-star';
+    star.textContent = isFavorited(id) ? '★' : '☆';
+    star.title = isFavorited(id) ? 'Remove from favorites' : 'Save to favorites';
+    star.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const nowFav = toggleFavorite(id, headline, kicker);
+      star.textContent = nowFav ? '★' : '☆';
+      star.title = nowFav ? 'Remove from favorites' : 'Save to favorites';
+    });
+    el.style.position = 'relative';
+    el.appendChild(star);
+  }
+
   // --- Favorites (inline) ---
   const STORAGE_KEY = 'fn_favorites';
 
